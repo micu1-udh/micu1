@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MICU 1</title>
+  <meta name="theme-color" content="#ec4899">
+  <!-- ไอคอนสำหรับหน้าจอหลัก -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="apple-mobile-web-app-title" content="MICU 1">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* ============================================================
+     *  ★ วางลิงก์เว็บแอป (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' ' บรรทัดล่างนี้ ★
+     * ============================================================ */
+    var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz-zgZW2yTy_ZLVDmISs4ElC4Tdzb_9PBhgEYJqIE54vT_ZOzECbd0IMWvbfSUQg7W9_Q/exec';
+
+    var ready = /^https:\/\//.test(WEBAPP_URL);
+  </script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:#16307a;
+      background:linear-gradient(170deg,#fff1f6 0%,#fde2ec 55%,#f9cfe0 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+    .box{background:#fff;border-radius:24px;padding:28px 22px;max-width:420px;width:100%;text-align:center;
+      box-shadow:0 18px 40px -14px rgba(190,24,93,.35)}
+    .logo{width:108px;height:108px;border-radius:26px;box-shadow:0 10px 22px -8px rgba(190,24,93,.5)}
+    h1{font-size:21px;margin:16px 0 2px}
+    .sub{color:#9d174d;font-weight:600;font-size:14.5px}
+    .go{display:block;margin:20px 0 8px;padding:14px;border-radius:14px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;
+      background:linear-gradient(145deg,#ffb3d7,#f472b6 55%,#ec4899);box-shadow:0 10px 20px -10px rgba(236,72,153,.8)}
+    .how{text-align:left;background:#fff7fa;border:1px solid #fbd5e5;border-radius:16px;padding:14px 16px;margin-top:18px;font-size:14px;line-height:1.65}
+    .how b{color:#be185d}
+    .how ol{margin:6px 0 0;padding-left:20px}
+    .warn{color:#b91c1c;font-size:13.5px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img class="logo" src="icon-192.png" alt="MICU 1">
+    <h1>ระบบสารสนเทศ MICU 1</h1>
+    <div class="sub">หอผู้ป่วยหนักอายุรกรรม 1 โรงพยาบาลอุดรธานี</div>
+
+    <a class="go" id="goBtn" href="#">เปิดระบบ MICU 1</a>
+    <div class="warn" id="warn" hidden>ยังไม่ได้ใส่ลิงก์เว็บแอปในไฟล์ index.html</div>
+
+    <div class="how">
+      <b>📱 เพิ่มไอคอนลงหน้าจอโทรศัพท์</b>
+      <ol>
+        <li><b>iPhone (Safari):</b> กดปุ่มแชร์ <span aria-hidden="true">⬆️</span> → “เพิ่มไปยังหน้าจอโฮม” → “เพิ่ม”</li>
+        <li><b>Android (Chrome):</b> กดเมนู ⋮ → “เพิ่มลงในหน้าจอหลัก” → “เพิ่ม”</li>
+      </ol>
+      <div style="margin-top:6px;color:#64748b;font-size:13px">ครั้งต่อไปกดไอคอน MICU 1 จะเข้าสู่ระบบทันที</div>
+    </div>
+  </div>
+  <script>
+    var btn = document.getElementById('goBtn');
+    if (ready) btn.href = WEBAPP_URL;
+    else { btn.removeAttribute('href'); btn.style.opacity = .5; document.getElementById('warn').hidden = false; }
+    // iPhone บันทึก "ลิงก์ปัจจุบัน" เป็นไอคอน → เปลี่ยนลิงก์บนแถบที่อยู่เป็นหน้าแรก (./) โดยไม่โหลดหน้าใหม่
+    // หน้าแรกจะพาเข้าระบบทันที → กดไอคอนแล้วเข้าระบบเลย
+    try { history.replaceState(null, '', './'); } catch (e) {}
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "name": "ระบบสารสนเทศ MICU 1",
   "short_name": "MICU 1",
   "description": "ระบบสารสนเทศ หอผู้ป่วยหนักอายุรกรรม 1 โรงพยาบาลอุดรธานี",
-  "start_url": "./?go=1",
+  "start_url": "./",
   "scope": "./",
   "display": "browser",
   "background_color": "#fff1f6",
