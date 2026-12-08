@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MICU 1</title>
   <meta name="theme-color" content="#ec4899">
   <!-- ไอคอนสำหรับหน้าจอหลัก -->
@@ -13,19 +13,17 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <script>
     /* ============================================================
-     *  ★ ลิงก์เว็บแอป (ลงท้ายด้วย /exec) ★
+     *  ★ วางลิงก์เว็บแอป (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' ' บรรทัดล่างนี้ ★
      * ============================================================ */
     var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz-zgZW2yTy_ZLVDmISs4ElC4Tdzb_9PBhgEYJqIE54vT_ZOzECbd0IMWvbfSUQg7W9_Q/exec';
 
+    // เปิดจากไอคอนหน้าจอหลัก (?go=1) → ไปที่ระบบทันที
     var ready = /^https:\/\//.test(WEBAPP_URL);
-    // เปิดจากไอคอนหน้าจอหลัก (?go=1) → แสดงระบบเต็มจอในหน้านี้ (ฝังไว้ ไม่มีแถบแจ้งเตือนของ Google)
-    var APP_MODE = ready && /[?&]go=1/.test(location.search);
-    if (APP_MODE) document.documentElement.className = 'app-mode';
+    if (ready && /[?&]go=1/.test(location.search)) location.replace(WEBAPP_URL);
   </script>
   <style>
     *{box-sizing:border-box}
-    html,body{margin:0;height:100%}
-    body{min-height:100vh;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:#16307a;
+    body{margin:0;min-height:100vh;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:#16307a;
       background:linear-gradient(170deg,#fff1f6 0%,#fde2ec 55%,#f9cfe0 100%);display:flex;align-items:center;justify-content:center;padding:24px}
     .box{background:#fff;border-radius:24px;padding:28px 22px;max-width:420px;width:100%;text-align:center;
       box-shadow:0 18px 40px -14px rgba(190,24,93,.35)}
@@ -38,27 +36,6 @@
     .how b{color:#be185d}
     .how ol{margin:6px 0 0;padding-left:20px}
     .warn{color:#b91c1c;font-size:13.5px;margin-top:12px}
-
-    /* ---------- โหมดแอป: ระบบเต็มจอ ---------- */
-    #app{display:none}
-    .app-mode body{padding:0;display:block;background:#fff}
-    .app-mode .box{display:none}
-    .app-mode #app{display:block}
-    #frame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
-    #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-      background:linear-gradient(170deg,#fff1f6 0%,#fde2ec 60%,#f9cfe0 100%);transition:opacity .35s;z-index:2}
-    #splash.hide{opacity:0;pointer-events:none}
-    #splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 22px -8px rgba(190,24,93,.5)}
-    #splash .t{font-weight:600;color:#9d174d}
-    .spin{width:28px;height:28px;border-radius:50%;border:3px solid #fbcfe0;border-top-color:#ec4899;animation:sp 0.9s linear infinite}
-    @keyframes sp{to{transform:rotate(360deg)}}
-    /* ปุ่มสำรอง: ถ้าหน้าที่ฝังไว้ใช้ไม่ได้ (เช่น ลงชื่อเข้าใช้ Google ไม่ได้) */
-    #fallback{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;
-      display:none;align-items:center;gap:8px;background:#fff;border:1px solid #f6c8dc;border-radius:999px;padding:8px 8px 8px 14px;
-      box-shadow:0 10px 24px -10px rgba(190,24,93,.45);font-size:13.5px;color:#16307a;white-space:nowrap}
-    #fallback.show{display:flex}
-    #fallback a{color:#fff;background:linear-gradient(145deg,#ffb3d7,#ec4899);text-decoration:none;font-weight:700;border-radius:999px;padding:6px 12px}
-    #fallback button{border:none;background:transparent;color:#94a3b8;font-size:18px;line-height:1;padding:2px 6px;cursor:pointer}
   </style>
 </head>
 <body>
@@ -67,7 +44,7 @@
     <h1>ระบบสารสนเทศ MICU 1</h1>
     <div class="sub">หอผู้ป่วยหนักอายุรกรรม 1 โรงพยาบาลอุดรธานี</div>
 
-    <a class="go" id="goBtn" href="?go=1">เปิดระบบ MICU 1</a>
+    <a class="go" id="goBtn" href="#">เปิดระบบ MICU 1</a>
     <div class="warn" id="warn" hidden>ยังไม่ได้ใส่ลิงก์เว็บแอปในไฟล์ index.html</div>
 
     <div class="how">
@@ -79,47 +56,13 @@
       <div style="margin-top:6px;color:#64748b;font-size:13px">ครั้งต่อไปกดไอคอน MICU 1 จะเข้าสู่ระบบทันที</div>
     </div>
   </div>
-
-  <!-- โหมดแอป -->
-  <div id="app">
-    <div id="splash"><img src="icon-192.png" alt=""><div class="spin"></div><div class="t">กำลังเปิดระบบ MICU 1…</div></div>
-    <div id="fallback">หน้าจอว่างหรือเข้าไม่ได้? <a id="fbLink" href="#" target="_top">เปิดแบบปกติ</a><button type="button" aria-label="ปิด" onclick="this.parentNode.classList.remove('show')">×</button></div>
-  </div>
-
   <script>
-    if (!ready) {
-      var b = document.getElementById('goBtn');
-      b.removeAttribute('href'); b.style.opacity = .5;
-      document.getElementById('warn').hidden = false;
-    }
-    // ตั้งเป็น true เพื่อฝังระบบไว้ในหน้านี้ (ใช้ได้เฉพาะเมื่อเว็บแอปไม่ต้องลงชื่อเข้าใช้ Google)
-    var EMBED = false;
-    if (APP_MODE && !EMBED) {
-      location.replace(WEBAPP_URL);   // เปิดหน้าระบบของ Google โดยตรง (ลงชื่อเข้าใช้ได้ทุกเครื่อง)
-    } else if (APP_MODE) {
-      document.getElementById('fbLink').href = WEBAPP_URL;
-      var f = document.createElement('iframe');
-      f.id = 'frame';
-      f.title = 'ระบบสารสนเทศ MICU 1';
-      f.allow = 'clipboard-write';
-      f.src = WEBAPP_URL;
-      document.getElementById('app').appendChild(f);
-      var fb = document.getElementById('fallback');
-      var showFb = function (ms) {
-        fb.classList.add('show');
-        if (ms) setTimeout(function () { fb.classList.remove('show'); }, ms);
-      };
-      f.addEventListener('load', function () {
-        document.getElementById('splash').classList.add('hide');
-        showFb(7000);   // แสดงปุ่มสำรองสั้น ๆ เผื่อหน้าที่ฝังไว้ใช้ไม่ได้
-      });
-      // ถ้าโหลดนานผิดปกติ ให้แสดงปุ่มสำรองค้างไว้
-      setTimeout(function () { if (!document.getElementById('splash').classList.contains('hide')) showFb(0); }, 15000);
-    } else {
-      // iPhone บันทึก "ลิงก์ปัจจุบัน" เป็นไอคอน → เติม ?go=1 ไว้ (ไม่โหลดหน้าใหม่)
-      // เพื่อให้กดไอคอนแล้วเข้าระบบทันที
-      try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
-    }
+    var btn = document.getElementById('goBtn');
+    if (ready) btn.href = WEBAPP_URL;
+    else { btn.removeAttribute('href'); btn.style.opacity = .5; document.getElementById('warn').hidden = false; }
+    // iPhone บันทึก "ลิงก์ปัจจุบัน" เป็นไอคอน → เติม ?go=1 ไว้ (ไม่โหลดหน้าใหม่)
+    // เพื่อให้กดไอคอนแล้วไปที่ระบบทันที
+    try { if (!/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
   </script>
 </body>
 </html>
