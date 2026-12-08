@@ -92,7 +92,11 @@
       b.removeAttribute('href'); b.style.opacity = .5;
       document.getElementById('warn').hidden = false;
     }
-    if (APP_MODE) {
+    // ตั้งเป็น true เพื่อฝังระบบไว้ในหน้านี้ (ใช้ได้เฉพาะเมื่อเว็บแอปไม่ต้องลงชื่อเข้าใช้ Google)
+    var EMBED = false;
+    if (APP_MODE && !EMBED) {
+      location.replace(WEBAPP_URL);   // เปิดหน้าระบบของ Google โดยตรง (ลงชื่อเข้าใช้ได้ทุกเครื่อง)
+    } else if (APP_MODE) {
       document.getElementById('fbLink').href = WEBAPP_URL;
       var f = document.createElement('iframe');
       f.id = 'frame';
