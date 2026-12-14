@@ -10,6 +10,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta name="apple-mobile-web-app-title" content="MICU 1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>
+    // ลงทะเบียน service worker → Android แสดงปุ่ม "ติดตั้ง" (เปิดเป็นแอป ไม่มีแถบ Chrome)
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
   <script>
     /* ============================================================
@@ -34,6 +40,8 @@
     .how b{color:#be185d}
     .how ol{margin:6px 0 0;padding-left:20px}
     .warn{color:#b91c1c;font-size:13.5px;margin-top:12px}
+    .go.inst{width:100%;border:none;font-family:inherit;cursor:pointer;margin-top:10px;
+      background:linear-gradient(180deg,#f5f9ff,#e3efff);color:#1e40af;border:1px solid #bfdbfe;box-shadow:0 8px 18px -12px rgba(37,99,235,.6)}
   </style>
 </head>
 <body>
@@ -43,13 +51,14 @@
     <div class="sub">หอผู้ป่วยหนักอายุรกรรม 1 โรงพยาบาลอุดรธานี</div>
 
     <a class="go" id="goBtn" href="#">เปิดระบบ MICU 1</a>
+    <button class="go inst" id="instBtn" hidden>📲 ติดตั้งแอป MICU 1 ลงโทรศัพท์</button>
     <div class="warn" id="warn" hidden>ยังไม่ได้ใส่ลิงก์เว็บแอปในไฟล์ index.html</div>
 
     <div class="how">
       <b>📱 เพิ่มไอคอนลงหน้าจอโทรศัพท์</b>
       <ol>
         <li><b>iPhone (Safari):</b> กดปุ่มแชร์ <span aria-hidden="true">⬆️</span> → “เพิ่มไปยังหน้าจอโฮม” → “เพิ่ม”</li>
-        <li><b>Android (Chrome):</b> กดเมนู ⋮ → “เพิ่มลงในหน้าจอหลัก” → “เพิ่ม”</li>
+        <li><b>Android (Chrome):</b> กดปุ่ม “ติดตั้งแอป MICU 1” ด้านบน หรือกดเมนู ⋮ → “เพิ่มลงในหน้าจอหลัก” → เลือก <b>“ติดตั้ง”</b></li>
       </ol>
       <div style="margin-top:6px;color:#64748b;font-size:13px">ครั้งต่อไปกดไอคอน MICU 1 จะเข้าสู่ระบบทันที</div>
     </div>
@@ -61,6 +70,15 @@
     // iPhone บันทึก "ลิงก์ปัจจุบัน" เป็นไอคอน → เปลี่ยนลิงก์บนแถบที่อยู่เป็นหน้าแรก (./) โดยไม่โหลดหน้าใหม่
     // หน้าแรกจะพาเข้าระบบทันที → กดไอคอนแล้วเข้าระบบเลย
     try { history.replaceState(null, '', './'); } catch (e) {}
+    // Android (Chrome): ปุ่มติดตั้งแอป
+    var deferred = null, ib = document.getElementById('instBtn');
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; ib.hidden = false; });
+    ib.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.finally(function () { deferred = null; ib.hidden = true; });
+    });
+    window.addEventListener('appinstalled', function () { ib.hidden = true; });
   </script>
 </body>
 </html>

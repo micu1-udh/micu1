@@ -9,6 +9,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta name="apple-mobile-web-app-title" content="MICU 1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>
+    // ลงทะเบียน service worker → Android แสดงปุ่ม "ติดตั้ง" (เปิดเป็นแอป ไม่มีแถบ Chrome)
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  </script>
   <script>
     /* ============================================================
      *  หน้าแรก: กดไอคอน MICU 1 แล้วพาเข้าระบบทันที
