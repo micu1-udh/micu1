@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MICU 1</title>
   <meta name="theme-color" content="#ec4899">
   <link rel="manifest" href="manifest.webmanifest">
@@ -22,7 +22,11 @@
      *  ★ ลิงก์เว็บแอป (ลงท้ายด้วย /exec) ★
      * ============================================================ */
     var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz-zgZW2yTy_ZLVDmISs4ElC4Tdzb_9PBhgEYJqIE54vT_ZOzECbd0IMWvbfSUQg7W9_Q/exec';
-    location.replace(WEBAPP_URL);
+    // เปิดจากไอคอนแอปที่ติดตั้งแล้วบน Android → แสดงระบบเต็มจอภายในแอปเลย ไม่เด้งไป Chrome
+    // เปิดจากเบราว์เซอร์ปกติ → พาไปหน้าระบบตามเดิม
+    // ใช้เฉพาะ Android (iPhone บล็อกการเข้าสู่ระบบ Google ในกรอบ จึงเปิดแบบเดิม)
+    var IN_APP = /Android/i.test(navigator.userAgent) && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+    if (!IN_APP) location.replace(WEBAPP_URL);
   </script>
   <style>
     body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
@@ -30,11 +34,36 @@
       background:linear-gradient(170deg,#fff1f6 0%,#fde2ec 60%,#f9cfe0 100%)}
     img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 22px -8px rgba(190,24,93,.5)}
     a{color:#be185d}
+    /* โหมดแอป: ระบบเต็มจอ */
+    body.in-app{background:#fff}
+    body.in-app>img,body.in-app>div:not(.help){display:none}
+    iframe.app{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;background:#fff}
+    .help{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;
+      background:#fff;border:1px solid #fbd5e5;border-radius:999px;padding:8px 14px;font-size:13px;color:#9d174d;
+      box-shadow:0 10px 24px -12px rgba(190,24,93,.5);white-space:nowrap}
   </style>
 </head>
 <body>
   <img src="icon-192.png" alt="MICU 1">
   <div>กำลังเปิดระบบ MICU 1…</div>
+  <div class="help" id="help" hidden>หน้าไม่ขึ้น? <a id="openChrome" href="#" target="_blank" rel="noopener">กดเปิดผ่าน Chrome</a></div>
+  <script>
+    if (IN_APP) {
+      // แสดงระบบเต็มจอในหน้าต่างแอป
+      var f = document.createElement('iframe');
+      f.src = WEBAPP_URL;
+      f.title = 'ระบบสารสนเทศ MICU 1';
+      f.setAttribute('allow', 'clipboard-write; clipboard-read; fullscreen');
+      f.className = 'app';
+      document.body.appendChild(f);
+      document.body.classList.add('in-app');
+      // ทางสำรอง: ถ้ายังไม่ได้เข้าสู่ระบบ Google ในเครื่อง หน้าอาจไม่ขึ้น → แสดงลิงก์เปิดผ่าน Chrome สักครู่
+      var h = document.getElementById('help');
+      document.getElementById('openChrome').href = WEBAPP_URL;
+      setTimeout(function () { h.hidden = false; }, 1500);
+      setTimeout(function () { h.hidden = true; }, 9000);
+    }
+  </script>
   <noscript><a href="https://script.google.com/macros/s/AKfycbz-zgZW2yTy_ZLVDmISs4ElC4Tdzb_9PBhgEYJqIE54vT_ZOzECbd0IMWvbfSUQg7W9_Q/exec">กดเพื่อเปิดระบบ</a></noscript>
 </body>
 </html>
